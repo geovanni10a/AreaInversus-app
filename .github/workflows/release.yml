@@ -1,0 +1,19 @@
+name: Publicar versão
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Criar o release com o instalador
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "Área Inversus ${GITHUB_REF_NAME#v}" --notes-file notas.md AreaInversus-*.apk versao.json
+        env:
+          GH_TOKEN: ${{ github.token }}
